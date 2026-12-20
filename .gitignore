@@ -1,0 +1,13 @@
+# Large local artifacts stay off GitHub.
+.venv/
+datasets/
+data/
+videos/
+checkpoints/
+outputs/
+*.mp4
+*.parquet
+*.safetensors
+*.pt
+*.pth
+*.ckpt
