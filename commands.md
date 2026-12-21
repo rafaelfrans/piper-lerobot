@@ -11,7 +11,7 @@ These are the current copy-paste commands for the Alienware. They were checked a
 
 New recordings use one label rule: `front` is the overhead C922, and `fisheye` is the wrist Arducam. With the cameras in the current USB ports, that is `front` index `2` and `fisheye` index `0`.
 
-The old usable dataset `local/piper_push15_20261220_000630_usable` is left as it is. Most of those episodes stored the views under swapped names. In usable episodes 1 through 36, `front` is the wrist camera and `fisheye` is the overhead camera. Only usable episode 0 stored the overhead view as `front`. Deploy of the model trained on that dataset still uses the swapped order: `front` index `0`, `fisheye` index `2`. Do not resume that old dataset with the new labels.
+Training uses the relabeled copy `local/piper_push15_20261220_000630_usable_relabeled`. In that copy, `front` is the overhead C922 view and `fisheye` is the wrist Arducam view. The original recording and the old usable dataset are left as they are. The current policy was trained on the old swapped labels, so it still deploys with the swapped order: `front` index `0`, `fisheye` index `2`. Keep that deploy order until a new model is trained on the relabeled copy. Do not resume the old dataset with the new labels.
 
 ## Pre-record check
 
@@ -61,7 +61,7 @@ Check the result with `ip -details link show can0`. The state should be `ERROR-A
 
 ## Record
 
-Run the pre-record check first. New recordings use `front` for the overhead C922 and `fisheye` for the wrist Arducam. Dataset recording is 15 FPS. The cameras capture at 30 FPS with `fourcc=MJPG` and the V4L2 backend. A new `repo_id` gets a timestamp suffix. Start a new dataset. Do not add these labels onto the old swapped dataset.
+Run the pre-record check first. New recordings use `local/piper_push_correct`, with `front` index `2` for the overhead C922 and `fisheye` index `0` for the wrist Arducam. Dataset recording is 15 FPS. The cameras capture at 30 FPS with `fourcc=MJPG` and the V4L2 backend. A new `repo_id` gets a timestamp suffix. Do not add these labels onto the old swapped dataset.
 
 ```bash
 lerobot-record \
@@ -70,7 +70,7 @@ lerobot-record \
   --robot.cameras="{ front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}, fisheye: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}}" \
   --teleop.type=piper_leader \
   --teleop.port=can1 \
-  --dataset.repo_id=local/piper_push15 \
+  --dataset.repo_id=local/piper_push_correct \
   --dataset.single_task="Push the object" \
   --dataset.fps=15 \
   --dataset.episode_time_s=60 \
@@ -81,7 +81,7 @@ lerobot-record \
 
 ## Resume recording
 
-Resume a new dataset only if that dataset was recorded with the same label rule: `front` overhead C922, `fisheye` wrist Arducam. Resume needs the stamped dataset name and its root. On resume, `num_episodes` is the number of new episodes to add.
+Resume `local/piper_push_correct` only after that dataset has been recorded with `front` index `2` and `fisheye` index `0`. Resume needs the stamped dataset name and its root. On resume, `num_episodes` is the number of new episodes to add.
 
 ```bash
 lerobot-record \
@@ -91,8 +91,8 @@ lerobot-record \
   --robot.cameras="{ front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}, fisheye: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}}" \
   --teleop.type=piper_leader \
   --teleop.port=can1 \
-  --dataset.repo_id=local/piper_push15_STAMP \
-  --dataset.root=/home/rafael/.cache/huggingface/lerobot/local/piper_push15_STAMP \
+  --dataset.repo_id=local/piper_push_correct_STAMP \
+  --dataset.root=/home/rafael/.cache/huggingface/lerobot/local/piper_push_correct_STAMP \
   --dataset.single_task="Push the object" \
   --dataset.fps=15 \
   --dataset.episode_time_s=60 \
@@ -107,25 +107,25 @@ Keep the record terminal focused. Right arrow or `n` ends the take. Left arrow o
 
 ## Train
 
-Train on the 37-episode usable copy, not the original recording folder.
+Train on the 37-episode relabeled copy, where `front` is the overhead view and `fisheye` is the wrist view. Write the new run to its own output folder so the current policy checkpoint stays in place.
 
 ```bash
 lerobot-train \
-  --dataset.repo_id=local/piper_push15_20261220_000630_usable \
-  --dataset.root=/home/rafael/.cache/huggingface/lerobot/local/piper_push15_20261220_000630_usable \
+  --dataset.repo_id=local/piper_push15_20261220_000630_usable_relabeled \
+  --dataset.root=/home/rafael/.cache/huggingface/lerobot/local/piper_push15_20261220_000630_usable_relabeled \
   --policy.type=act \
   --policy.device=cuda \
   --policy.push_to_hub=false \
   --trackio.push_to_hub=false \
-  --job_name=piper_push15_act \
-  --output_dir=/home/rafael/piper-arms/outputs/train/piper_push15_act \
+  --job_name=piper_push15_act_relabeled \
+  --output_dir=/home/rafael/piper-arms/outputs/train/piper_push15_act_relabeled \
   --steps=100000 \
   --batch_size=8
 ```
 
 ## Deploy
 
-Display stays off unless the optional display flags are added. The camera order matches the swapped training names.
+Display stays off unless the optional display flags are added. The current policy was trained on the old swapped labels, so it still deploys with `front` index `0` and `fisheye` index `2`. Keep this order until a new model is trained on the relabeled copy.
 
 ```bash
 lerobot-rollout \
