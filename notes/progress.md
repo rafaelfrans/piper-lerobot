@@ -8,7 +8,7 @@ Each PiPER arm uses its own USB CAN adapter at 1 Mbit/s. The interfaces are Sock
 
 The first leader-follower copy was not reliable. A CAN send with no wait failed as soon as the transmit queue was busy, and the follower did not track the leader. The installed software was later changed so a busy send waits briefly, a failed mode or joint command stops the run, and follower connect refuses to start unless the six motor enable bits are on.
 
-On December 20 the two adapters were identified again. The later recordings used the follower on `can0` and the leader on `can1`.
+On December 20 the two adapters were identified again. The later recordings used the follower on `can0` and the leader on `can1`. The copy-paste commands are in [commands.md](../commands.md).
 
 ## Recording the push
 

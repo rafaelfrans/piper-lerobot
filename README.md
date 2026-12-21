@@ -14,6 +14,10 @@ The current demo is a push. A roll of tape starts in a blue square on the left a
 
 Datasets, camera videos, and training checkpoints stay on the Alienware. They are large, and they are not stored in this repository. This repo holds the project description and short notes about the steps already done.
 
+## Commands
+
+[Commands](commands.md) lists the current CAN, record, train, and deploy commands. Deploy uses the swapped camera order from most training episodes: `front` is camera index 0, and `fisheye` is camera index 2.
+
 ## Notes
 
 [Progress notes](notes/progress.md) cover CAN bring-up, recording the push demonstrations, and the finished ACT training. Deploy has not been run yet.
