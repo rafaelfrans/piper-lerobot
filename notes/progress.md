@@ -20,4 +20,6 @@ In the 37 usable takes, both the commanded joints and the follower joints move, 
 
 ## ACT training
 
-ACT training was started locally on the RTX 5070, using the 37-episode copy. The run stays on this machine. Checkpoints are written under the local training output directory and are not part of this repository.
+ACT training ran locally on the RTX 5070, using the 37-episode copy. It finished on December 20, 2026 at 5:55 PM PT, at step 100000, with a final loss of 0.037. The checkpoint is kept locally at `piper-arms/outputs/train/piper_push15_act/checkpoints/last`. Checkpoints are not part of this repository.
+
+Deploy has not been run yet.

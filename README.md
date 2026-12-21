@@ -16,4 +16,4 @@ Datasets, camera videos, and training checkpoints stay on the Alienware. They ar
 
 ## Notes
 
-[Progress notes](notes/progress.md) cover CAN bring-up, recording the push demonstrations, and the start of ACT training.
+[Progress notes](notes/progress.md) cover CAN bring-up, recording the push demonstrations, and the finished ACT training. Deploy has not been run yet.
