@@ -26,7 +26,7 @@ The check prints `PASS` only when those serials and names match. If it prints `F
 To check the two views by eye, save one still from each record camera:
 
 ```bash
-/home/rafael/piper-arms/.venv/bin/python /home/rafael/piper-arms/pre_record_check.py --stills /tmp/pre-record-stills
+/home/rafael/piper-arms/pre_record_check.py --stills /tmp/pre-record-stills
 ```
 
 `front.jpg` should show the table from above. `fisheye.jpg` should show the close wrist view. Then record.
@@ -64,7 +64,7 @@ Check the result with `ip -details link show can0`. The state should be `ERROR-A
 Run the pre-record check first. New recordings use `front` for the overhead C922 and `fisheye` for the wrist Arducam. Dataset recording is 15 FPS. The cameras capture at 30 FPS with `fourcc=MJPG` and the V4L2 backend. A new `repo_id` gets a timestamp suffix. Start a new dataset. Do not add these labels onto the old swapped dataset.
 
 ```bash
-/home/rafael/piper-arms/.venv/bin/lerobot-record \
+lerobot-record \
   --robot.type=piper_follower \
   --robot.port=can0 \
   --robot.cameras="{ front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}, fisheye: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}}" \
@@ -84,7 +84,7 @@ Run the pre-record check first. New recordings use `front` for the overhead C922
 Resume a new dataset only if that dataset was recorded with the same label rule: `front` overhead C922, `fisheye` wrist Arducam. Resume needs the stamped dataset name and its root. On resume, `num_episodes` is the number of new episodes to add.
 
 ```bash
-/home/rafael/piper-arms/.venv/bin/lerobot-record \
+lerobot-record \
   --resume=true \
   --robot.type=piper_follower \
   --robot.port=can0 \
@@ -110,7 +110,7 @@ Keep the record terminal focused. Right arrow or `n` ends the take. Left arrow o
 Train on the 37-episode usable copy, not the original recording folder.
 
 ```bash
-/home/rafael/piper-arms/.venv/bin/lerobot-train \
+lerobot-train \
   --dataset.repo_id=local/piper_push15_20261220_000630_usable \
   --dataset.root=/home/rafael/.cache/huggingface/lerobot/local/piper_push15_20261220_000630_usable \
   --policy.type=act \
@@ -128,7 +128,7 @@ Train on the 37-episode usable copy, not the original recording folder.
 Display stays off unless the optional display flags are added. The camera order matches the swapped training names.
 
 ```bash
-/home/rafael/piper-arms/.venv/bin/lerobot-rollout \
+lerobot-rollout \
   --strategy.type=base \
   --policy.path=/home/rafael/piper-arms/outputs/train/piper_push15_act/checkpoints/last/pretrained_model \
   --robot.type=piper_follower \
@@ -151,7 +151,7 @@ Optional display, using the frames the rollout already receives:
 This launcher uses the same deploy settings. It watches the fisheye overhead frame already captured by the rollout. After 3 consecutive pass frames, it ends the policy loop. Existing teardown then returns the arm and disconnects, and disconnect still parks the follower.
 
 ```bash
-/home/rafael/piper-arms/.venv/bin/python /home/rafael/piper-arms/roll_square_check/rollout_until_square.py
+/home/rafael/piper-arms/roll_square_check/rollout_until_square.py
 ```
 
 Add the display flags after that command if the Rerun view is wanted. The blue squares and the overhead camera have to stay where they were when the check was set up.
