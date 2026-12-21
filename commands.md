@@ -13,6 +13,16 @@ New recordings use one label rule: `front` is the overhead C922, and `fisheye` i
 
 Training uses the relabeled copy `local/piper_push15_20261220_000630_usable_relabeled`. In that copy, `front` is the overhead C922 view and `fisheye` is the wrist Arducam view. The original recording and the old usable dataset are left as they are. The current policy was trained on the old swapped labels, so it still deploys with the swapped order: `front` index `0`, `fisheye` index `2`. Keep that deploy order until a new model is trained on the relabeled copy. Do not resume the old dataset with the new labels.
 
+## CAN status window
+
+Open this before record or deploy. It is read-only. It does not enable, home, connect a robot, transmit CAN, reset an interface, or move the arms. Lights staying on does not prove a bus is receiving. The window shows whether data frames actually arrived in the last two seconds.
+
+```bash
+python3 /home/rafael/piper-lerobot/can_status_window.py
+```
+
+Each row is one bus: `can0` follower and `can1` leader. GOOD means the interface is up, CAN state is ERROR-ACTIVE, bitrate is 1000000, and frames are arriving. If a bus is silent, follow the line in the window. Power is shown as on only when that arm's status frames are arriving. Otherwise power is unknown.
+
 ## Pre-record check
 
 Run this before every new recording. It does not move the arms and it does not start a recording. It confirms by USB serial that `can0` is the follower and `can1` is the leader, and by device name that the overhead C922 and the wrist Arducam are on the indices the new record command uses.

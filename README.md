@@ -16,7 +16,7 @@ Datasets, camera videos, and training checkpoints stay on the Alienware. They ar
 
 ## Commands
 
-[Commands](commands.md) lists the current CAN, record, train, and deploy commands. New recordings use `front` for the overhead C922 and `fisheye` for the wrist Arducam, after the pre-record check. Deploy of the current model still uses the swapped camera order from most of the old training episodes: `front` is camera index 0, and `fisheye` is camera index 2.
+[Commands](commands.md) lists the CAN status window, and the current CAN, record, train, and deploy commands. New recordings use `front` for the overhead C922 and `fisheye` for the wrist Arducam, after the pre-record check. Deploy of the current model still uses the swapped camera order from most of the old training episodes: `front` is camera index 0, and `fisheye` is camera index 2.
 
 ## Notes
 
