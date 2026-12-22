@@ -156,7 +156,7 @@ Optional display, using the frames the rollout already receives:
 --display_data=true --display_mode=rerun
 ```
 
-A success stop, Ctrl+C, or a clean duration end all run the same teardown: return to the start pose, then disconnect parking. Disconnect parking can jolt; start-to-origin on connect does not show that scrape. The square-stop launcher does not change park behavior.
+A success stop, Ctrl+C, or a clean duration end all run the same teardown: return to the start pose, then disconnect parking. Connect start-to-origin is unchanged (`INITIALIZE_POSITION`, J5 at 35, speed 30). Disconnect now uses a softer park so J5 does not fold into J2: J2/J3 at -90/90, J5 at 0, J6 at 0, speed 12. See `notes/soft-disconnect-park.md`.
 
 ## Stop on pass
 
