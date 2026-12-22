@@ -1,10 +1,10 @@
 # Softer disconnect park
 
-Updated on the Alienware Monday Dec 21, 2026, about 4:17 PM PT. No enable, home, connect, or arm motion was used to test this.
+Updated on the Alienware Monday Dec 21, 2026, about 4:18 PM PT. No enable, home, connect, or arm motion was used to test this.
 
 ## Problem
 
-Disconnect park (Ctrl+C, success stop, or clean duration end) jolted and scraped coating. Rafael identified the contact as **J5 folding into J2**, not J6. Connect start-to-origin was fine and must stay unchanged.
+Disconnect park (Ctrl+C, success stop, or clean duration end) jolted and scraped coating. Rafael identified the contact as **J6 (up-down wrist) folding too low into J2**. Connect start-to-origin was fine and must stay unchanged.
 
 ## What changed
 
@@ -43,12 +43,12 @@ Disconnect with torque disable now parks to `DISCONNECT_PARK_POSITION` at `DISCO
 | joint2 | -90 |
 | joint3 | 90 |
 | joint4 | 0 |
-| joint5 | 0 |
-| joint6 | 0 |
+| joint5 | 20 |
+| joint6 | 45 |
 | gripper | 0 |
 | speed | 12 |
 
-J5 is held at 0 so the wrist does not fold into J2. J2/J3 are slightly less tucked. J6 stays 0.
+J6 is raised to 45 so the up-down wrist stays clear of J2. J2/J3 are slightly less tucked. Connect home is unchanged.
 
 ## How to try it
 
@@ -58,4 +58,4 @@ Any normal rollout teardown exercises it: Ctrl+C, square-stop success, or lettin
 /home/rafael/piper-arms/.venv/bin/python /home/rafael/piper-arms/roll_square_check/rollout_until_square.py
 ```
 
-Or the plain deploy command in `commands.md`. Watch the disconnect park for J5-vs-J2 clearance. Connect home should still look like the old origin pose.
+Or the plain deploy command in `commands.md`. Watch disconnect park for J6-vs-J2 clearance. Connect home should still look like the old origin pose.
