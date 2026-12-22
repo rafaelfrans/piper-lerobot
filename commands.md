@@ -1,6 +1,6 @@
 # Commands
 
-These are the current copy-paste commands for the Alienware. They were checked against that machine on December 20, 2026. Do not run record, train, or deploy unless the arms are clear and someone is watching them. Connect still enables the follower and homes it.
+These are the current copy-paste commands for the Alienware. They were checked against that machine on December 21, 2026. Do not run record, train, or deploy unless the arms are clear and someone is watching them. Connect still enables the follower and homes it.
 
 ## Current ports and cameras
 
@@ -9,9 +9,9 @@ These are the current copy-paste commands for the Alienware. They were checked a
 - Camera index `0`: Arducam, wrist view, `/dev/video0`
 - Camera index `2`: C922, overhead view, `/dev/video2`
 
-New recordings use one label rule: `front` is the overhead C922, and `fisheye` is the wrist Arducam. With the cameras in the current USB ports, that is `front` index `2` and `fisheye` index `0`.
+Recordings and the fine-tuned policy use one label rule: `front` is the overhead C922, and `fisheye` is the wrist Arducam. With the cameras in the current USB ports, that is `front` index `2` and `fisheye` index `0`.
 
-Training uses the relabeled copy `local/piper_push15_20261220_000630_usable_relabeled`. In that copy, `front` is the overhead C922 view and `fisheye` is the wrist Arducam view. The original recording and the old usable dataset are left as they are. The current policy was trained on the old swapped labels, so it still deploys with the swapped order: `front` index `0`, `fisheye` index `2`. Keep that deploy order until a new model is trained on the relabeled copy. Do not resume the old dataset with the new labels.
+The current deploy policy is the fine-tune at `piper_push_combined_20261221_finetune`. It expects `front` index `2` and `fisheye` index `0`. The older `piper_push15_act` checkpoint was trained on swapped labels and still needs the old order if used. Do not resume the old swapped dataset with the new labels.
 
 ## CAN status window
 
@@ -135,15 +135,15 @@ lerobot-train \
 
 ## Deploy
 
-Display stays off unless the optional display flags are added. The current policy was trained on the old swapped labels, so it still deploys with `front` index `0` and `fisheye` index `2`. Keep this order until a new model is trained on the relabeled copy.
+Display stays off unless the optional display flags are added. Use the fine-tuned combined policy with `front` index `2` (overhead C922) and `fisheye` index `0` (wrist Arducam).
 
 ```bash
 lerobot-rollout \
   --strategy.type=base \
-  --policy.path=/home/rafael/piper-arms/outputs/train/piper_push15_act/checkpoints/last/pretrained_model \
+  --policy.path=/home/rafael/piper-arms/outputs/train/piper_push_combined_20261221_finetune/checkpoints/last/pretrained_model \
   --robot.type=piper_follower \
   --robot.port=can0 \
-  --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}, fisheye: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}}" \
+  --robot.cameras="{ front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}, fisheye: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: MJPG, backend: V4L2}}" \
   --fps=15 \
   --device=cuda \
   --task="Push the object" \
@@ -156,12 +156,14 @@ Optional display, using the frames the rollout already receives:
 --display_data=true --display_mode=rerun
 ```
 
+A success stop, Ctrl+C, or a clean duration end all run the same teardown: return to the start pose, then disconnect parking. Disconnect parking can jolt; start-to-origin on connect does not show that scrape. The square-stop launcher does not change park behavior.
+
 ## Stop on pass
 
-This launcher uses the same deploy settings. It watches the fisheye overhead frame already captured by the rollout. After 3 consecutive pass frames, it ends the policy loop. Existing teardown then returns the arm and disconnects, and disconnect still parks the follower.
+This launcher uses the fine-tuned deploy settings above. It watches the `front` overhead frame already captured by the rollout. After 3 consecutive pass frames, it ends the policy loop. Existing teardown then returns the arm and disconnects, and disconnect still parks the follower.
 
 ```bash
-/home/rafael/piper-arms/roll_square_check/rollout_until_square.py
+/home/rafael/piper-arms/.venv/bin/python /home/rafael/piper-arms/roll_square_check/rollout_until_square.py
 ```
 
 Add the display flags after that command if the Rerun view is wanted. The blue squares and the overhead camera have to stay where they were when the check was set up.
