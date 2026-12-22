@@ -156,7 +156,7 @@ Optional display, using the frames the rollout already receives:
 --display_data=true --display_mode=rerun
 ```
 
-A success stop, Ctrl+C, or a clean duration end all run the same teardown: return to the start pose, then disconnect parking. Connect start-to-origin is unchanged (`INITIALIZE_POSITION`, including J6 at 0, speed 30). Disconnect now uses a softer park so J6 (up-down wrist) stays clear of J2: J2/J3 at -90/90, J5 at 20, J6 at 45, speed 12. See `notes/soft-disconnect-park.md`.
+A success stop, Ctrl+C, or a clean duration end all run the same teardown: return to the start pose, then disconnect parking. Connect start-to-origin is unchanged (`INITIALIZE_POSITION`, including J6 at 0, speed 30). Disconnect park seats J2/J3 on the same hardstops (-100/100), keeps J6 at 45 clear of J2, J5 at 20, speed 12, then disables. See `notes/soft-disconnect-park.md`.
 
 ## Stop on pass
 

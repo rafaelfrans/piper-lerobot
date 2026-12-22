@@ -1,10 +1,10 @@
 # Softer disconnect park
 
-Updated on the Alienware Monday Dec 21, 2026, about 4:18 PM PT. No enable, home, connect, or arm motion was used to test this.
+Updated on the Alienware Monday Dec 21, 2026, about 4:22 PM PT. No enable, home, connect, or arm motion was used to validate this edit.
 
 ## Problem
 
-Disconnect park (Ctrl+C, success stop, or clean duration end) jolted and scraped coating. Rafael identified the contact as **J6 (up-down wrist) folding too low into J2**. Connect start-to-origin was fine and must stay unchanged.
+Disconnect park jolted and scraped coating. Rafael: **J6 (up-down wrist)** was folding too low into J2. Raising J6 to 45 fixed the jolt-down. A milder J2/J3 fold (-90/90) left the arm off the hardstops, so after torque-off it floated and fell onto the same J2 scrape spot.
 
 ## What changed
 
@@ -20,7 +20,7 @@ Backups:
 
 Connect still calls `parking()` with defaults → `INITIALIZE_POSITION` at speed 30.
 
-Disconnect with torque disable now parks to `DISCONNECT_PARK_POSITION` at `DISCONNECT_PARK_SPEED` (12), then disables.
+Disconnect with torque disable parks to `DISCONNECT_PARK_POSITION` at `DISCONNECT_PARK_SPEED` (12), then disables.
 
 ### Old disconnect park (same as connect origin)
 
@@ -40,22 +40,22 @@ Disconnect with torque disable now parks to `DISCONNECT_PARK_POSITION` at `DISCO
 | joint | value |
 |-------|------:|
 | joint1 | 0 |
-| joint2 | -90 |
-| joint3 | 90 |
+| joint2 | -100 |
+| joint3 | 100 |
 | joint4 | 0 |
 | joint5 | 20 |
 | joint6 | 45 |
 | gripper | 0 |
 | speed | 12 |
 
-J6 is raised to 45 so the up-down wrist stays clear of J2. J2/J3 are slightly less tucked. Connect home is unchanged.
+J2/J3 seat on the same hardstops as connect home so the arm does not float after torque-off. J6 stays at 45 so the up-down wrist stays clear of J2. Connect home is unchanged (still J6 at 0, J5 at 35, speed 30).
 
 ## How to try it
 
-Any normal rollout teardown exercises it: Ctrl+C, square-stop success, or letting duration end. Example:
+Any normal rollout teardown: Ctrl+C, square-stop success, or duration end. Example:
 
 ```bash
 /home/rafael/piper-arms/.venv/bin/python /home/rafael/piper-arms/roll_square_check/rollout_until_square.py
 ```
 
-Or the plain deploy command in `commands.md`. Watch disconnect park for J6-vs-J2 clearance. Connect home should still look like the old origin pose.
+Watch that J2/J3 settle against the stops before torque-off, and that J6 stays clear of J2.
