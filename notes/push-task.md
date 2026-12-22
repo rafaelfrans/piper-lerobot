@@ -37,7 +37,9 @@ Local copies stay on the Alienware:
 
 The 87-episode set includes both camera videos, `observation.images.front` and `observation.images.fisheye`.
 
-A Hugging Face upload of the 87-episode set was requested for documentation. On December 21, 2026 the Alienware was not logged in to Hugging Face (`hf auth whoami` reported not logged in, and no token file was present). The upload was not started. There is no dataset URL yet. The local copies were left in place.
+The 87-episode set is a public Hugging Face dataset, including the camera videos: https://huggingface.co/datasets/rafaelfrans1/piper-push-combined-20261221
+
+The uploaded `meta/info.json` reports 87 episodes and 22,142 frames at 15 fps. The local copies were left in place. Datasets and videos are not stored in this repository.
 
 ## Training
 
