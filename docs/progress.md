@@ -8,7 +8,7 @@ Each PiPER arm uses its own USB CAN adapter at 1 Mbit/s. The interfaces are Sock
 
 The first leader-follower copy was not reliable. A CAN send with no wait failed as soon as the transmit queue was busy, and the follower did not track the leader. The installed software was later changed so a busy send waits briefly, a failed mode or joint command stops the run, and follower connect refuses to start unless the six motor enable bits are on.
 
-On December 20 the two adapters were identified again. The later recordings used the follower on `can0` and the leader on `can1`. The copy-paste commands are in [commands.md](../commands.md).
+On December 20 the two adapters were identified again. The later recordings used the follower on `can0` and the leader on `can1`. The copy-paste commands are in [commands](commands.md).
 
 ## Recording the push
 
@@ -22,4 +22,4 @@ In the 37 usable takes, both the commanded joints and the follower joints move, 
 
 ACT training ran locally on the RTX 5070, using the 37-episode copy. It finished on December 20, 2026 at 5:55 PM PT, at step 100000, with a final loss of 0.037. The checkpoint is kept locally at `piper-arms/outputs/train/piper_push15_act/checkpoints/last`. Checkpoints are not part of this repository.
 
-Later push-task training, deploy, and the start and disconnect fixes are in [push task](push-task.md).
+Later push-task training and deploy are in the [tape push writeup](../projects/tape-push/README.md). Disconnect now skips parking; that change is in [disconnect](soft-disconnect-park.md).

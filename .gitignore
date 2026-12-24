@@ -1,4 +1,6 @@
 # Large local artifacts stay off GitHub.
+__pycache__/
+*.pyc
 .venv/
 datasets/
 data/
