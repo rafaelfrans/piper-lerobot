@@ -1,28 +1,23 @@
 # Push task
 
-These notes cover the gripperless push task on the Alienware. They do not include login tokens, passwords, or other secrets. Datasets, videos, and checkpoints are not stored in this repository.
+These notes cover my first demo, a simple push task. Goal: Autonomously push a tape roll into a blue tape square, with no gripper.
 
-The push task is stopped. The next work is gripper pick and place, after the adapter flange is printed.
+## Setup
 
-## Goal
-
-Push a tape roll into a blue tape square, with no gripper, until the wrist flanges arrive.
-
-The arms have no grippers yet. The follower wrist pushes the roll. A person moves the leader during recording. After training, the follower runs from camera images and joint positions.
+- Leader arm `piper_leader` for teleoperation
+- Follower arm `piper_follower` physically moves the tape roll & performs rollouts
+- Blue tape forms the end square
+- Logitech C922 overhead camera `front` records workspace
+- Arducam wrist camera `fisheye` duct taped onto follower arm, records arm view
+- Ubuntu Linux running on Alienware PC with Nvidia GeForce RTX 5070
 
 ## Stack
 
-The stack is LeRobot, the WeGo PiPER plugin, and local ACT training. There is no ROS 2.
+LeRobot 0.7.1, WeGo PiPER plugin, local ACT training, no ROS 2.
 
-Each arm has its own SocketCAN bus at 1,000,000 bps. On this machine the follower is `can0` and the leader is `can1`. The two CAN lines are not wired together.
+Each arm has its own SocketCAN bus at 1,000,000 bps; follower is `can0` and the leader is `can1`. The two CAN lines are not wired together.
 
-LeRobot 0.7.1 and the plugin run from `/home/rafael/piper-arms/.venv`. The plugin registers `piper_leader` and `piper_follower`.
-
-## Cameras
-
-The overhead Logitech C922 is `front`. The wrist Arducam is `fisheye`. Both cameras use `fourcc=MJPG`. Recording and the fine-tuned policy use `front` index 2 and `fisheye` index 0.
-
-An older checkpoint, `piper_push15_act`, was trained on swapped labels. That older model is not the push policy described below.
+## Project Log
 
 ## Data
 
@@ -82,4 +77,4 @@ Connect still enables the follower and moves it to that start pose. Disconnect d
 
 ## Still open
 
-The policy often over-pushes the roll past the square. The push task was stopped so the next work can be gripper pick and place, after the adapter flange is printed.
+The policy often over-pushes the roll past the square. I ended the push task as is, and began pick-and-place, but further data of bringing tape roll back when it is passes the square could be used to improve the policy.
