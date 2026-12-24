@@ -34,6 +34,15 @@ v1:
   - issue: if it was slightly off and the tape went off course, it didn't do anything
   - issue: after its movement, it often went back and forth between its resting position and doing a "shadow push"
 
+Teleoperated training demo:
+
+![Teleoperated v1 training demo](/media/tape-push/push-v1-training.gif)
+
+Autonomous rollout:
+
+![v1 autonomous rollout](/media/tape-push/push-v1-rollout.gif)
+
+
 v2: 
 - fix: added 30 more demos (67 total), starting in different positions
 - demonstrated the tape going off course and the arm pushing from a new direction to fix it
@@ -61,7 +70,11 @@ v3:
   - win: arm smoothly returned to its resting position and ended rollout if roll ended in the end square
   - issue: often over pushed the roll past the center of the square
     - future solution: more data of pushing the roll in from positions past the square, which was absent
-      in the training data  
+      in the training data
+
+Autonomous rollout:
+
+![v3 autonomous rollout](/media/tape-push/push-v3-rollout.gif)
 
 ## Conclusion
 
