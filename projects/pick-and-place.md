@@ -6,7 +6,7 @@ This page documents my second project, a simple pick-and-place demo using PiPER-
 
 ## Setup
 - wasn't shipped the adapter flanges needed to attach the grippers to the arms
-- designed a custom version of agileX flange that includes a mount for the Arducam wrist camera: [wrist mount flange](../../hardware/wrist-mount-flange.step)
+- designed a custom version of agileX flange that includes a mount for the Arducam wrist camera: [wrist mount flange](/hardware/wrist-mount-flange.step)
 - 3D printed one standard adapter flange for the leader arm, one custom flange for the follower
 
 ## Project Log
