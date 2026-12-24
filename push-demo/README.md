@@ -80,4 +80,4 @@ Autonomous rollout:
 
 This project brought stock PiPER-H arms out of the box and into a successsful autonomous push task. The final 87-demo dataset is available on HuggingFace at https://huggingface.co/datasets/rafaelfrans1/piper-push-combined-20261221.
 
-Copy-paste commands are in [commands](../../docs/commands.md). Earlier CAN bring-up notes are in [progress](../../docs/progress.md). Disconnect behavior is in [disconnect](../../docs/soft-disconnect-park.md).
+Copy-paste commands are in [commands](../docs/commands.md). Earlier CAN bring-up notes are in [progress](../docs/progress.md). Disconnect behavior is in [disconnect](../docs/soft-disconnect-park.md).

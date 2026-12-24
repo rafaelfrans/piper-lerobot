@@ -1,15 +1,46 @@
-# Large local artifacts stay off GitHub.
+# Large local artifacts stay on the Alienware, not on GitHub.
+
+# Python
+.venv/
+venv/
 __pycache__/
 *.pyc
-.venv/
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# LeRobot runs, models, and data
+outputs/
+checkpoints/
 datasets/
 data/
 videos/
-checkpoints/
-outputs/
-*.mp4
-*.parquet
+wandb/
 *.safetensors
 *.pt
 *.pth
 *.ckpt
+*.bin
+*.parquet
+*.rrd
+
+# Camera stills and video
+*.mp4
+*.avi
+*.mkv
+
+# Secrets
+.env
+.env.*
+secrets/
+*.pem
+*.key
+.huggingface/
+hf_token*
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.bak*
