@@ -36,11 +36,11 @@ v1:
 
 Teleoperated training demo:
 
-![Teleoperated v1 training demo](/media/tape-push/push-v1-training.gif)
+![Teleoperated v1 training demo](media/push-v1-training.gif)
 
 Autonomous rollout:
 
-![v1 autonomous rollout](/media/tape-push/push-v1-rollout.gif)
+![v1 autonomous rollout](media/push-v1-rollout.gif)
 
 
 v2: 
@@ -74,7 +74,7 @@ v3:
 
 Autonomous rollout:
 
-![v3 autonomous rollout](/media/tape-push/push-v3-rollout.gif)
+![v3 autonomous rollout](media/push-v3-rollout.gif)
 
 ## Conclusion
 
