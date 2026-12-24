@@ -1,22 +1,15 @@
-# PiPER-H LeRobot
+# PiPER-H & LeRobot Projects
 
-This repository documents a pair of AgileX PiPER-H arms running LeRobot. One arm is the leader. A person moves it. The other arm is the follower and copies that motion. Cameras record what the follower sees and does.
-
-Recording, training, and deploy run on the Alienware. Datasets, camera videos, and training checkpoints stay on that machine. This repo holds the project writeups, command notes, and a small helper script.
+This repository documents a running list of projects with a pair of AgileX PiPER-H arms running LeRobot. 
 
 ## Projects
 
 | Project | What it is | Writeup |
 | --- | --- | --- |
-| Tape push | Gripperless push of a tape roll into a blue tape square | [Tape push](projects/tape-push/README.md) |
+| Tape Push | Gripperless push of a tape roll into a designated end square | [Tape Push](projects/tape-push/README.md) |
+| Pick-and-Place | In-progress Pick-and-Place task | [Pick-and-Place](projects/pick-and-place/README.md) | 
 
-The first demo is that gripperless push. Later work will add grippers, after the adapter flange is printed, and try pi policies, including pi0 and pi1.
-
-## How the loop works
-
-1. Record. Move the leader through the task. LeRobot saves the follower joint positions, the leader commands, and the camera frames.
-2. Train. ACT learns from those recordings on the local GPU.
-3. Deploy. The trained policy drives the follower from camera images and joint positions, without a person moving the leader.
+Currently, one project has been completed: the gripperless tape push. The current in-progress project is a pick-and-place task with the PiPER-H arms equipped with grippers.
 
 ## Docs and scripts
 
