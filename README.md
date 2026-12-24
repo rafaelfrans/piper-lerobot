@@ -6,8 +6,8 @@ This repository documents a running list of projects with a pair of AgileX PiPER
 
 | Project | What it is | Writeup |
 | --- | --- | --- |
-| Tape Push | Gripperless push of a tape roll into a designated end square | [Tape Push](projects/tape-push/README.md) |
-| Pick-and-Place | In-progress Pick-and-Place task | [Pick-and-Place](projects/pick-and-place/README.md) | 
+| Tape Push | Gripperless push of a tape roll into a designated end square | [Tape Push](push-demo/README.md) |
+| Pick-and-Place | In-progress Pick-and-Place task | [Pick-and-Place](gripper-pick-place/README.md) | 
 
 Currently, one project has been completed: the gripperless tape push. The current in-progress project is a pick-and-place task with the PiPER-H arms equipped with grippers.
 
